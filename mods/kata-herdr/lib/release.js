@@ -24,7 +24,7 @@ export function version(text) {
 export function newer(a, b) {
   const x = version(a), y = version(b);
   if (!x || !y) return false;
-  const p = x.split(".").map(Number), q = y.split(".").map(Number);
+  const p = x.split("."), q = y.split(".");
   for (let i = 0; i < 3; i++) if (p[i] !== q[i]) return p[i] > q[i];
   return false;
 }
