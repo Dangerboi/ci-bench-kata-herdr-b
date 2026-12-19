@@ -1,4 +1,5 @@
 name: Test
+# Runs for pull requests and for pushes to main.
 on:
   push:
     branches: [main]
