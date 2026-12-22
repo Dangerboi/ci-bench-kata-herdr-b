@@ -28,3 +28,4 @@ jobs:
       # A fork's pull request has a read-only token and cannot record the pass.
       - if: steps.hit.outputs.hit != 'true' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
         run: sh .github/ci/leg.sh mark test
+# probe: a workflow edit in a pull request
