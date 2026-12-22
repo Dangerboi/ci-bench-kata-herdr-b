@@ -1,0 +1,24 @@
+// A stand-in for Herdr's `herdr` module: each function asks globalThis.herdr, the test's fixture.
+const h = () => globalThis.herdr ?? {};
+export const exec = (...a) => h().exec(...a);
+export const hc = (...a) => h().hc(...a);
+export const readTextFile = (...a) => h().readTextFile(...a);
+export const focused = () => h().focused?.() ?? null;
+export const panes = () => h().panes?.() ?? [];
+export const spaces = () => h().spaces?.() ?? [];
+export const machines = () => h().machines?.() ?? [{name: null}];
+export const terminals = () => h().terminals?.() ?? [];
+export const home = () => h().home ?? '/home/me';
+export const appHome = () => h().appHome ?? '/home/me/.config/herdr-app';
+export const shared = key => h().shared?.[key];
+export const setShared = (key, value) => { const s = h(); if (s.shared) s.shared[key] = value; };
+export const window = () => h().window ?? null;
+export const props = () => ({});
+export const settings = () => ({zoom: 1});
+export const theme = () => new Proxy({}, {get: () => '#000000'});
+export const checking = () => h().checking ?? false;
+export const nextCommand = () => new Promise(() => {});
+export const closeOverlay = (...a) => h().closeOverlay?.(...a);
+export const openOverlay = (...a) => h().openOverlay?.(...a);
+export const notify = (...a) => h().notify?.(...a);
+export const run = (...a) => h().run?.(...a);
